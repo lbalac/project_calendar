@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Calendar from "@/components/Calendar";
 import { mockCalendars } from "@/mock/mockData";
 
 export default function Home() {
@@ -10,13 +10,7 @@ export default function Home() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {mockCalendars.map((calendar) => (
-          <Link
-            key={calendar.id}
-            href={`/calendar?id=${calendar.id}`}
-            className="flex h-28 items-center justify-center rounded-lg border-2 border-gray-300 text-xl font-semibold transition hover:border-gray-500 hover:bg-gray-100"
-          >
-            {calendar.name}
-          </Link>
+          <Calendar key={calendar.id} calendar={calendar} />
         ))}
       </div>
     </main>
