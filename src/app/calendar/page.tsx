@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Activity from "@/components/Activity";
+import ViewToggle from "@/components/ViewToggle";
 import { mockActivities, mockCalendars } from "@/mock/mockData";
 import { CalendarDto } from "@/types/types";
 
@@ -20,7 +21,10 @@ async function CalendarActivities({ searchParams }: { searchParams: SearchParams
 
   return (
     <>
-      <h1 className="text-3xl font-bold">{calendar.name}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold">{calendar.name}</h1>
+        <ViewToggle calendarId={calendar.id} active="list" />
+      </div>
       <div className="flex flex-col gap-4">
         {activities.map((activity) => (
           <Activity key={activity.id} activity={activity} />
