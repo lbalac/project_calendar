@@ -8,6 +8,20 @@
       "when": 1797247484910,
       "tag": "0000_keen_guardian",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797249844974,
+      "tag": "0001_unique_gladiator",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797250013660,
+      "tag": "0002_lame_proudstar",
+      "breakpoints": true
     }
   ]
 }
