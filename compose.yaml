@@ -1,0 +1,31 @@
+services:
+  frontend:
+    build: .
+    container_name: calendar-frontend
+    ports:
+      - "3002:3000"
+    depends_on:
+      - database
+
+    command: npx next dev
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@database:5432/calendarDB
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+
+  database:
+    image: postgres:17
+    container_name: calendar-postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=calendarDB
+    ports:
+      - "5432:5432"
+    volumes:
+      - iteh_volume:/var/lib/postgresql/data
+
+volumes:
+  iteh_volume:
