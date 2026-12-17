@@ -1,23 +1,19 @@
 import { Suspense } from "react";
 import Activity from "@/components/Activity";
 import ViewToggle from "@/components/ViewToggle";
-import { mockActivities, mockCalendars } from "@/mock/mockData";
-import { CalendarDto } from "@/types/types";
+import { getCalendarWithActivities } from "@/lib/data";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
-type Props = {calendar: CalendarDto};
 
 async function CalendarActivities({ searchParams }: { searchParams: SearchParams }) {
   const { id } = await searchParams;
-  const calendar = mockCalendars.find((c) => c.id === id);
+  const result = await getCalendarWithActivities(id);
 
-  if (!calendar) {
+  if (!result) {
     return <p>Calendar not found.</p>;
   }
 
-  const activities = mockActivities
-    .filter((a) => a.fromCalendar.id === calendar.id)
-    .sort((a, b) => a.startingAt.getTime() - b.startingAt.getTime());
+  const { calendar, activities } = result;
 
   return (
     <>
@@ -25,11 +21,15 @@ async function CalendarActivities({ searchParams }: { searchParams: SearchParams
         <h1 className="text-3xl font-bold">{calendar.name}</h1>
         <ViewToggle calendarId={calendar.id} active="list" />
       </div>
-      <div className="flex flex-col gap-4">
-        {activities.map((activity) => (
-          <Activity key={activity.id} activity={activity} />
-        ))}
-      </div>
+      {activities.length === 0 ? (
+        <p>No activities in this calendar.</p>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {activities.map((activity) => (
+            <Activity key={activity.id} activity={activity} />
+          ))}
+        </div>
+      )}
     </>
   );
 }

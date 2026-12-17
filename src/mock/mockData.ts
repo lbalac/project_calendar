@@ -15,11 +15,13 @@ export const mockCalendars: CalendarDto[] = [
   {
     id: "3f2b8c1e-6a4d-4e7f-9b21-5c8d0a1e2f34",
     name: "faks",
+    color: null,
     createdAt: at(-30, 10),
   },
   {
     id: "a7d9e4b2-1c3f-4a5e-8d6b-9f0e2c4a6b81",
     name: "posao",
+    color: null,
     createdAt: at(-20, 9),
   },
 ];

@@ -15,11 +15,12 @@ const UUID_PATTERN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const calendarColumns = {
   id: calendarsTable.id,
   name: calendarsTable.name,
+  color: calendarsTable.color,
   createdAt: calendarsTable.createdAt,
 };
 
 /** Id of the logged-in user; redirects to /login if there is no valid session. */
-const requireUserId = cache(async (): Promise<Uuid> => {
+export const requireUserId = cache(async (): Promise<Uuid> => {
   const token = (await cookies()).get(AUTH_COOKIE)?.value;
   let userId: Uuid | undefined;
 

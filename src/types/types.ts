@@ -5,6 +5,8 @@ export type Uuid = string;
 export type CalendarDto = {
   id: Uuid;
   name: string;
+  /** Hex value, e.g. "#ef4444"; null if no color was picked. */
+  color: string | null;
   createdAt: Date;
 };
 

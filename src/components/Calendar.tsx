@@ -6,7 +6,8 @@ export default function Calendar({ calendar }: { calendar: CalendarDto }) {
     <div>
       <Link
         href={`/calendar?id=${calendar.id}`}
-        className="flex h-28 items-center justify-center rounded-lg border-2 border-gray-300 text-xl font-semibold transition hover:border-gray-500 hover:bg-gray-100"
+        style={{ borderColor: calendar.color ?? "#000000" }}
+        className="flex h-28 items-center justify-center rounded-lg border-2 border-solid text-xl font-semibold transition hover:bg-gray-100"
       >
         {calendar.name}
       </Link>

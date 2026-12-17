@@ -5,7 +5,7 @@ import CalendarNavBar from "@/components/CalendarNavBar";
 import DaysRow from "@/components/DaysRow";
 import HourColumn from "@/components/HourColumn";
 import ViewToggle from "@/components/ViewToggle";
-import { mockActivities, mockCalendars } from "@/mock/mockData";
+import { getCalendarWithActivities } from "@/lib/data";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -36,11 +36,13 @@ const formatTime = (date: Date) =>
 
 async function WeekTable({ searchParams }: { searchParams: SearchParams }) {
   const { id, week } = await searchParams;
-  const calendar = mockCalendars.find((c) => c.id === id);
+  const result = await getCalendarWithActivities(id);
 
-  if (!calendar) {
+  if (!result) {
     return <p>Calendar not found.</p>;
   }
+
+  const { calendar, activities } = result;
 
   // ?week=0 is the current week, -1 the previous one, 1 the next one...
   const weekOffset = typeof week === "string" ? Number.parseInt(week, 10) || 0 : 0;
@@ -53,8 +55,6 @@ async function WeekTable({ searchParams }: { searchParams: SearchParams }) {
   const monday = addDays(startOfWeek(today), weekOffset * 7);
   const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   const sunday = days[6];
-
-  const activities = mockActivities.filter((a) => a.fromCalendar.id === calendar.id);
 
   return (
     <>

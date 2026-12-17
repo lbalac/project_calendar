@@ -1,4 +1,4 @@
-import { integer, pgTable, varchar, uuid, timestamp } from "drizzle-orm/pg-core";
+import { integer, pgTable, varchar, uuid, timestamp, text } from "drizzle-orm/pg-core";
 export const usersTable = pgTable("users", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: varchar("name", { length: 100 }).notNull(),
@@ -11,6 +11,7 @@ export const usersTable = pgTable("users", {
 export const calendarsTable = pgTable("calendars", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: varchar("name", { length: 100 }).notNull(),
+    color: text("color"), // hex value, e.g. "#ef4444"
     createdAt: timestamp("created_at").defaultNow().notNull(),
     userId: uuid("user_id")
         .notNull()
