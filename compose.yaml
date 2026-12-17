@@ -10,6 +10,8 @@ services:
     command: npx next dev
     environment:
       - DATABASE_URL=postgres://postgres:postgres@database:5432/calendarDB
+      # Activity times are entered and displayed in the server's time zone.
+      - TZ=Europe/Belgrade
     volumes:
       - .:/app
       - /app/node_modules

@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { io } from "next/cache";
 import ActivityBlock from "@/components/ActivityBlock";
+import AddActivityButton from "@/components/AddActivityButton";
 import CalendarNavBar from "@/components/CalendarNavBar";
 import DaysRow from "@/components/DaysRow";
 import HourColumn from "@/components/HourColumn";
 import ViewToggle from "@/components/ViewToggle";
+import { getBlockOpacities } from "@/lib/blockOpacity";
 import { getCalendarWithActivities } from "@/lib/data";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
@@ -43,6 +45,7 @@ async function WeekTable({ searchParams }: { searchParams: SearchParams }) {
   }
 
   const { calendar, activities } = result;
+  const opacities = getBlockOpacities(activities);
 
   // ?week=0 is the current week, -1 the previous one, 1 the next one...
   const weekOffset = typeof week === "string" ? Number.parseInt(week, 10) || 0 : 0;
@@ -62,6 +65,8 @@ async function WeekTable({ searchParams }: { searchParams: SearchParams }) {
         <h1 className="text-3xl font-bold">{calendar.name}</h1>
         <ViewToggle calendarId={calendar.id} active="week" />
       </div>
+
+      <AddActivityButton calendarId={calendar.id} />
 
       <CalendarNavBar calendarId={calendar.id} weekOffset={weekOffset} from={monday} to={sunday} />
 
@@ -95,6 +100,7 @@ async function WeekTable({ searchParams }: { searchParams: SearchParams }) {
                         activity={activity}
                         top={((start - visibleStart.getTime()) / HOUR_MS) * HOUR_HEIGHT}
                         height={((end - start) / HOUR_MS) * HOUR_HEIGHT}
+                        opacity={opacities.get(activity.id) ?? 1}
                         timeLabel={`${formatTime(activity.startingAt)} – ${formatTime(activity.endingAt)}`}
                       />
                     );

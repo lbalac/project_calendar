@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Activity from "@/components/Activity";
+import AddActivityButton from "@/components/AddActivityButton";
 import ViewToggle from "@/components/ViewToggle";
 import { getCalendarWithActivities } from "@/lib/data";
 
@@ -21,6 +22,7 @@ async function CalendarActivities({ searchParams }: { searchParams: SearchParams
         <h1 className="text-3xl font-bold">{calendar.name}</h1>
         <ViewToggle calendarId={calendar.id} active="list" />
       </div>
+      <AddActivityButton calendarId={calendar.id} />
       {activities.length === 0 ? (
         <p>No activities in this calendar.</p>
       ) : (

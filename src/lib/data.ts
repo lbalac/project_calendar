@@ -52,12 +52,10 @@ export async function getCalendars(): Promise<CalendarDto[]> {
 }
 
 /**
- * One calendar with its activities, ordered by start time. Returns null if it
- * doesn't exist or belongs to another user. `id` is the raw query parameter.
+ * One calendar of the logged-in user. Returns null if it doesn't exist or
+ * belongs to another user. `id` may be any untrusted value.
  */
-export async function getCalendarWithActivities(
-  id: string | string[] | undefined,
-): Promise<{ calendar: CalendarDto; activities: ActivityDto[] } | null> {
+export async function getCalendar(id: unknown): Promise<CalendarDto | null> {
   const userId = await requireUserId();
 
   // Postgres throws when a uuid column is compared with a malformed uuid.
@@ -68,6 +66,17 @@ export async function getCalendarWithActivities(
     .from(calendarsTable)
     .where(and(eq(calendarsTable.id, id), eq(calendarsTable.userId, userId)));
 
+  return calendar ?? null;
+}
+
+/**
+ * One calendar with its activities, ordered by start time. Returns null if it
+ * doesn't exist or belongs to another user. `id` is the raw query parameter.
+ */
+export async function getCalendarWithActivities(
+  id: string | string[] | undefined,
+): Promise<{ calendar: CalendarDto; activities: ActivityDto[] } | null> {
+  const calendar = await getCalendar(id);
   if (!calendar) return null;
 
   const activities = await db

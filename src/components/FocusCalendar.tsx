@@ -1,7 +1,7 @@
 "use client";
 
 import { type SyntheticEvent, useEffect, useRef, useState, useTransition } from "react";
-import { createCalendar } from "@/lib/actions";
+import { createCalendar } from "@/lib/actions/createCalendar";
 import { CALENDAR_COLORS } from "@/lib/calendarColors";
 
 type Props = {
